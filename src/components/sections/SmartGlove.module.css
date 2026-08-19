@@ -1,0 +1,250 @@
+.section {
+  background: #040c0a;
+  min-height: 800px;
+  display: flex;
+  align-items: center;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  gap: 3rem;
+  width: 100%;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Image column */
+.imageColumn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 420px;
+}
+
+.ambientGlow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, rgba(50, 168, 141, 0.14) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+.dotGrid {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(50, 168, 141, 0.08) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: radial-gradient(circle, black 0%, transparent 70%);
+  -webkit-mask-image: radial-gradient(circle, black 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.imageStage {
+  position: relative;
+  width: 440px;
+  max-width: 100%;
+  aspect-ratio: 1 / 1;
+}
+
+.rotatingRing {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 1px solid rgba(50, 168, 141, 0.1);
+  animation: slowSpin 40s linear infinite reverse;
+  pointer-events: none;
+}
+
+.glowRing {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 300px;
+  height: 300px;
+  max-width: 82%;
+  max-height: 82%;
+  transform: translate(-50%, -50%);
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(50, 168, 141, 0.2) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.imageWrap {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  max-width: 400px;
+  aspect-ratio: 1 / 1;
+  transform: translate(-50%, -50%);
+}
+
+.image {
+  object-fit: contain;
+  filter: drop-shadow(0 32px 64px rgba(0, 0, 0, 0.8)) drop-shadow(0 0 80px rgba(50, 168, 141, 0.25));
+  transition: transform 0.8s ease;
+}
+
+.imageWrap:hover .image {
+  transform: scale(1.06) translateY(-10px) rotate(-3deg);
+}
+
+/* Text column */
+.textColumn {
+  position: relative;
+  padding-inline-end: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .textColumn {
+    border-inline-start: 1px solid rgba(255, 255, 255, 0.05);
+    padding-inline-start: 3rem;
+  }
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: #32a88d;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.eyebrowLine {
+  display: inline-block;
+  width: 24px;
+  height: 1px;
+  background: #32a88d;
+  flex-shrink: 0;
+}
+
+.title {
+  margin-top: 1rem;
+  font-size: clamp(40px, 4.5vw, 64px);
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.titleAccent {
+  background: linear-gradient(135deg, #8fd5c3, #32a88d);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.body {
+  margin-top: 1.25rem;
+  font-size: 17px;
+  line-height: 1.85;
+  color: rgba(255, 255, 255, 0.45);
+  max-width: 400px;
+}
+
+/* Specs */
+.specs {
+  margin-top: 2.5rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.specRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding-block: 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.7);
+  transition: color 0.4s var(--ease), padding-inline-end 0.4s var(--ease);
+}
+
+.specRow:last-child {
+  border-bottom: none;
+}
+
+.specRow:hover {
+  color: rgba(255, 255, 255, 1);
+  padding-inline-end: 8px;
+}
+
+.specNum {
+  flex-shrink: 0;
+  color: #32a88d;
+  font-size: 11px;
+  font-weight: 800;
+  padding-top: 2px;
+}
+
+.specText {
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* CTAs */
+.ctaRow {
+  margin-top: 2.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px;
+}
+
+.btnPrimary {
+  background: linear-gradient(135deg, #1c6b5a, #32a88d);
+  color: #ffffff;
+  border-radius: 8px;
+  padding: 17px 36px;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 8px 32px rgba(50, 168, 141, 0.35);
+  transition: opacity 0.4s var(--ease), transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
+}
+
+.btnPrimary:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(50, 168, 141, 0.45);
+}
+
+.btnSecondary {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  border-radius: 8px;
+  padding: 17px 36px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: border-color 0.4s var(--ease), background 0.4s var(--ease);
+}
+
+.btnSecondary:hover {
+  border-color: #32a88d;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rotatingRing {
+    animation: none;
+  }
+  .image,
+  .specRow,
+  .btnPrimary,
+  .btnSecondary {
+    transition: none !important;
+  }
+  .imageWrap:hover .image {
+    transform: none;
+  }
+}

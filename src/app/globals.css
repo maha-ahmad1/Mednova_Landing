@@ -1,0 +1,181 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@import "tailwindcss";
+
+:root {
+  /* Brand colors */
+  --teal:        #32A88D;
+  --teal-deep:   #1C6B5A;
+  --teal-light:  #8FD5C3;
+  --teal-pale:   rgba(50, 168, 141, 0.07);
+
+  /* Neutrals */
+  --ink:         #111827;
+  --ink-2:       #374151;
+  --gray:        #6B7280;
+  --border:      #E5E9E8;
+  --white:       #FFFFFF;
+  --off:         #F8FAF9;
+  --surface:     #F4F7F6;
+
+  /* Typography */
+  --font-ar: 'Cairo', sans-serif;
+  --font-en: 'Inter', sans-serif;
+
+  /* Easing */
+  --ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+  /* Gradients */
+  --grad-brand: linear-gradient(135deg, #32A88D 0%, #1C6B5A 100%);
+  --grad-ring:  linear-gradient(135deg, #1C6B5A, #32A88D, #8FD5C3);
+  --grad-dark:  linear-gradient(135deg, #0D1F1A 0%, #1C6B5A 100%);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-ar);
+  color: var(--ink);
+  background: var(--white);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+[lang="en"] body,
+[dir="ltr"] body {
+  font-family: var(--font-en);
+}
+
+/* Reveal animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+.reveal.delay-1 { transition-delay: 100ms; }
+.reveal.delay-2 { transition-delay: 200ms; }
+.reveal.delay-3 { transition-delay: 300ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+}
+
+/* Journey stage stagger (see useJourneyReveal) */
+.journey-stage {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
+}
+.journey-stage.revealed {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .journey-stage { opacity: 1 !important; transform: none !important; transition: none !important; }
+}
+
+/* Slow ring rotation */
+@keyframes slowRotate {
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@keyframes slowSpin {
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+@keyframes bob {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(8px); }
+}
+
+/* Primary button animation — FIXED */
+.btn-animate-primary {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+.btn-animate-primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.1);
+  opacity: 0;
+  transition: opacity 0.2s;
+  z-index: -1;
+  pointer-events: none;
+}
+.btn-animate-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 36px rgba(50, 168, 141, 0.4);
+}
+.btn-animate-primary:hover::after {
+  opacity: 1;
+}
+.btn-animate-primary:active {
+  transform: translateY(0);
+  transition-duration: 0.05s;
+}
+
+/* Ghost/outlined button animation — FIXED */
+.btn-animate-ghost {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s var(--ease), color 0.25s, border-color 0.25s;
+  isolation: isolate; /* creates new stacking context */
+}
+.btn-animate-ghost::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--teal-deep);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.3s var(--ease);
+  z-index: -1; /* BEHIND the text always */
+}
+.btn-animate-ghost:hover::before {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+.btn-animate-ghost:hover {
+  color: #fff;
+  border-color: var(--teal-deep);
+  transform: translateY(-1px);
+}
+/* Fix active state — no text hiding */
+.btn-animate-ghost:active {
+  transform: translateY(0);
+  transition-duration: 0.05s;
+}
+.btn-animate-ghost:active::before {
+  transform: scaleX(1);
+}
+
+/* Nav CTA button animation — FIXED */
+.btn-animate-nav {
+  transition: background-color 0.2s, transform 0.15s, box-shadow 0.2s;
+  isolation: isolate;
+}
+.btn-animate-nav:hover {
+  background-color: #155445;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(28, 107, 90, 0.35);
+}
+.btn-animate-nav:active {
+  transform: translateY(0);
+  background-color: #0e3d31;
+  transition-duration: 0.05s;
+}

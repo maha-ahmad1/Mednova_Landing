@@ -1,0 +1,118 @@
+{
+  "nav": {
+    "whoWeAre": "Who We Are",
+    "ecosystem": "Ecosystem",
+    "smartGlove": "Smart Glove",
+    "trust": "Why Us",
+    "bookCta": "Book Consultation"
+  },
+  "hero": {
+    "eyebrow": "Digital Healthcare Ecosystem",
+    "h1Line1": "An ecosystem",
+    "h1Accent": "that follows",
+    "h1Line3": "every step",
+    "sub": "From your first consultation to a smart device at home — uninterrupted rehabilitation care.",
+    "ctaPrimary": "Discover MedNova",
+    "ctaSecondary": "Book Now",
+    "tagLine1": "Every day you try",
+    "tagLine2": "is a day of progress"
+  },
+  "who": {
+    "eyebrow": "Who We Are",
+    "title": "Omani Roots, Digital Vision",
+    "p1": "MedNova started from a simple question: why does rehabilitation stop the moment a patient leaves the clinic?",
+    "p2": "We saw specialists working hard and patients losing continuity between sessions. So we built a system that bridges both — with simple digital tools and smart devices.",
+    "location": "Muscat, Sultanate of Oman",
+    "imgTag": "Every day you try\nis a day of progress"
+  },
+  "problem": {
+    "title": "What happens after the last session?",
+    "body": "Care usually stops at the clinic door. Patients return home to exercise alone, without oversight or clear progress tracking.",
+    "tag1": "Follow-up gap",
+    "tag2": "Access difficulty",
+    "tag3": "No documentation"
+  },
+  "journey": {
+    "eyebrow": "The Integrated Ecosystem",
+    "title": "MedNova — One connected journey",
+    "sub": "Four stages that build on each other — not separate services.",
+    "cta": "Start your journey",
+    "stages": [
+      { "num": "01", "title": "Specialist Consultation", "desc": "We begin with a thorough understanding of your condition with a licensed specialist." },
+      { "num": "02", "title": "Personalized Program", "desc": "A plan tailored to your body that adapts to your recovery pace." },
+      { "num": "03", "title": "Continuous Follow-up", "desc": "Regular contact that documents every step and adjusts the plan continuously." },
+      { "num": "04", "title": "Smart Device at Home", "desc": "Technology that continues your journey inside your home, uninterrupted." }
+    ]
+  },
+  "participants": {
+    "eyebrow": "The Ecosystem Participants",
+    "title": "One ecosystem, four participants",
+    "sub": "Each participant feeds the ecosystem and benefits from it — simultaneously.",
+    "items": [
+      { "num": "01", "title": "Patient", "q": "How do I track my recovery consistently from home?", "link": "Start your journey" },
+      { "num": "02", "title": "Specialist", "q": "How do I extend my impact beyond the clinic professionally?", "link": "Join as a specialist" },
+      { "num": "03", "title": "Medical Center", "q": "How do I improve patient outcomes with technology?", "link": "Learn about partnership" },
+      { "num": "04", "title": "Partner", "q": "How do I integrate my technology into a complete digital care ecosystem?", "link": "Explore the opportunity" }
+    ]
+  },
+  "glove": {
+    "badge": "Advanced Medical Technology",
+    "title1": "The Smart",
+    "title2": "Glove",
+    "body": "A smart rehabilitation glove that helps restore hand movement gradually, for home use with remote specialist support.",
+    "specs": [
+      "Controlled stimulation of finger movement with high precision",
+      "Flexible design suited for daily home use",
+      "Continuous progress tracking with your specialist remotely"
+    ],
+    "ctaPrimary": "Learn more about the Smart Glove →",
+    "ctaSecondary": "Book a consultation"
+  },
+  "future": {
+    "eyebrow": "Our Future Vision",
+    "title": "Beyond the Glove",
+    "body": "We are building a broader ecosystem of connected smart devices, extending to cover multiple rehabilitation journeys. This is the next step in our vision.",
+    "soon": "Coming soon"
+  },
+  "trust": {
+    "eyebrow": "Trust & Credibility",
+    "title": "Why do patients trust us?",
+    "items": [
+      { "num": "01", "title": "Verified and licensed specialists" },
+      { "num": "02", "title": "Your data is fully protected" },
+      { "num": "03", "title": "24/7 continuous support" },
+      { "num": "04", "title": "Local presence in Muscat, Oman" }
+    ],
+    "partnersLabel": "Our Partners"
+  },
+  "vision": {
+    "eyebrow": "Our Vision",
+    "title": "Building what remains after the patient recovers",
+    "body": "We envision a future where rehabilitation care is a natural part of daily life. MedNova is a first step in that direction, built with patience and precision, starting from Oman.",
+    "tlStart": "Beginning",
+    "tlNow": "Today",
+    "tlFuture": "Ahead"
+  },
+  "cta": {
+    "eyebrow": "Start Today",
+    "title1": "Begin your journey",
+    "title2": "with",
+    "titleAccent": "MedNova",
+    "body": "One step is enough to begin — a first consultation that opens your path to complete recovery.",
+    "primary": "Book your consultation now",
+    "secondary": "Specialist or medical center? Contact us"
+  },
+  "footer": {
+    "copy": "© 2026 MedNova. All rights reserved.",
+    "links": {
+      "who": "Who We Are",
+      "ecosystem": "Ecosystem",
+      "glove": "Smart Glove",
+      "trust": "Why Us"
+    },
+    "whatsapp": "WhatsApp",
+    "email": "info@mednovacare.com",
+    "phone": "+968 9234 9692",
+    "contactLabel": "Specialist or medical center?"
+  }
+}
