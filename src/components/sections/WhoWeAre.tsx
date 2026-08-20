@@ -11,10 +11,10 @@ export default function WhoWeAre() {
     <section
       id="who-we-are"
       data-section="who-we-are"
-      className="scroll-mt-24 bg-[#F2F6F4] py-24"
+      className="scroll-mt-24 bg-[#F2F6F4] py-16 px-5 md:px-6 lg:py-24"
     >
-      <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-6 md:grid-cols-12">
-        <SectionReveal className="md:col-span-7">
+      <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 lg:grid-cols-12">
+        <SectionReveal className="lg:col-span-7">
           <EyebrowLabel>{t("eyebrow")}</EyebrowLabel>
           <h2 className="mt-4 text-3xl font-extrabold text-(--ink) sm:text-4xl">
             {t("title")}
@@ -27,8 +27,8 @@ export default function WhoWeAre() {
           </span>
         </SectionReveal>
 
-        <SectionReveal delay={1} className="md:col-span-5">
-          <div className="relative aspect-4/5 w-full overflow-hidden rounded-3xl bg-white shadow-sm">
+        <SectionReveal delay={1} className="lg:col-span-5">
+          <div className="relative aspect-video w-full overflow-hidden rounded-3xl bg-white shadow-sm md:aspect-4/3 lg:aspect-4/5">
             <Image
               src="/images/why-mednova.jpg"
               alt=""
@@ -36,8 +36,8 @@ export default function WhoWeAre() {
               sizes="(min-width: 768px) 400px, 90vw"
               className="object-cover"
             />
-            <div className="absolute bottom-4 start-4 rounded-xl bg-white/95 px-4 py-3 shadow-lg backdrop-blur-sm">
-              <p className="whitespace-pre-line text-sm font-semibold text-(--ink)">
+            <div className="absolute bottom-4 start-4 rounded-xl bg-white/95 px-3 py-2 shadow-lg backdrop-blur-sm md:px-4 md:py-3">
+              <p className="whitespace-pre-line text-[12px] font-semibold text-(--ink) md:text-sm">
                 {t("imgTag")}
               </p>
             </div>

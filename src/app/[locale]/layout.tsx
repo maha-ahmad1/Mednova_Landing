@@ -10,11 +10,8 @@ export const metadata: Metadata = {
   description:
     "منظومة رعاية صحية متكاملة تُرافقك من الاستشارة الأولى إلى التعافي الكامل",
   icons: {
-    icon: [
-      { url: "/favicon.svg", type: "image/svg+xml" },
-      { url: "/images/logo.png", type: "image/png", sizes: "32x32" },
-    ],
-    apple: "/favicon.svg",
+    icon: [{ url: "/favicon.png", type: "image/png" }],
+    apple: "/favicon.png",
   },
 };
 

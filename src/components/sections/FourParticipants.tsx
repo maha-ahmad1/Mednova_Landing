@@ -18,9 +18,9 @@ export default function FourParticipants() {
     <section
       id="four-participants"
       data-section="four-participants"
-      className="scroll-mt-24 bg-(--surface) py-24"
+      className="scroll-mt-24 bg-(--surface) py-16 md:py-24"
     >
-      <div className="mx-auto max-w-6xl px-6">
+      <div className="mx-auto max-w-6xl px-5 md:px-6">
         <div className="mx-auto max-w-2xl text-center">
           <EyebrowLabel centered>{t("eyebrow")}</EyebrowLabel>
           <h2 className="mt-4 text-3xl font-extrabold text-(--ink) sm:text-4xl">
@@ -29,12 +29,14 @@ export default function FourParticipants() {
           <p className="mt-4 text-base text-(--ink-2)">{t("sub")}</p>
         </div>
 
-        <div className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
           {items.map((item, i) => (
             <SectionReveal
               key={item.num}
               delay={(i % 4) as 0 | 1 | 2 | 3}
-              className="group relative overflow-hidden rounded-2xl bg-white p-6 shadow-sm"
+              className={`group relative overflow-hidden rounded-2xl bg-white px-6 py-10 shadow-sm lg:py-6 ${
+                i === 0 ? "" : "border-t border-(--border) md:border-t-0"
+              }`}
             >
               <span
                 className="absolute inset-x-0 top-0 h-1 scale-x-0 transition-transform duration-500 group-hover:scale-x-100"
@@ -47,7 +49,7 @@ export default function FourParticipants() {
                 aria-hidden="true"
               />
               <p
-                className="text-[48px] font-extrabold leading-none"
+                className="text-[36px] font-extrabold leading-none lg:text-[48px]"
                 style={{ color: "rgba(50, 168, 141, 0.15)" }}
               >
                 {item.num}

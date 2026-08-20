@@ -17,23 +17,23 @@ export default function FinalCTA() {
       style={{ background: "var(--grad-dark)" }}
     >
       <div
-        className="pointer-events-none absolute -top-24 end-[-120px] h-[420px] w-[420px] rounded-full opacity-20 blur-3xl"
+        className="pointer-events-none absolute -top-24 end-[-120px] hidden h-[420px] w-[420px] rounded-full opacity-20 blur-3xl lg:block"
         style={{ background: "var(--teal)" }}
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute -bottom-32 start-[-100px] h-[360px] w-[360px] rounded-full opacity-10 blur-3xl"
+        className="pointer-events-none absolute -bottom-32 start-[-100px] hidden h-[360px] w-[360px] rounded-full opacity-10 blur-3xl lg:block"
         style={{ background: "var(--teal-light)" }}
         aria-hidden="true"
       />
 
-      <div className="relative mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-6 md:grid-cols-2">
-        <SectionReveal className="flex flex-col gap-6">
+      <div className="relative mx-auto grid max-w-6xl grid-cols-1 items-center gap-0 lg:grid-cols-2 lg:gap-12 lg:px-6">
+        <SectionReveal className="order-2 flex flex-col gap-6 px-5 pt-12 pb-16 lg:order-1 lg:px-0 lg:py-0">
           <RingMotif size={56} variant="full" />
           <span className="text-xs font-semibold uppercase tracking-wide text-(--teal-light)">
             {t("eyebrow")}
           </span>
-          <h2 className="text-3xl font-extrabold leading-tight sm:text-4xl">
+          <h2 className="text-[clamp(28px,7vw,36px)] font-extrabold leading-tight lg:text-4xl">
             {t("title1")} {t("title2")}{" "}
             <span className="text-(--teal-light)">{t("titleAccent")}</span>
           </h2>
@@ -43,14 +43,14 @@ export default function FinalCTA() {
               href="https://mednovacare.com/ar/specialists"
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-animate-primary rounded-full bg-white px-6 py-3 text-sm font-semibold text-(--ink-2) shadow-md transition-transform hover:scale-[1.02]"
+              className="btn-animate-primary inline-flex w-full items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-semibold text-(--ink-2) shadow-md transition-transform hover:scale-[1.02] md:w-auto"
             >
               {t("primary")}
             </a>
           </div>
 
           {/* Contact options row */}
-          <div className="flex items-center gap-5 flex-wrap mt-2">
+          <div className="flex flex-col items-start gap-3 mt-2 md:flex-row md:items-center md:flex-wrap md:gap-5">
             <span className="text-[13px] text-white/35">{tf("contactLabel")}</span>
 
             {/* WhatsApp */}
@@ -88,13 +88,24 @@ export default function FinalCTA() {
           </div>
         </SectionReveal>
 
-        <SectionReveal delay={1} className="relative aspect-4/5 w-full overflow-hidden rounded-3xl">
+        <SectionReveal
+          delay={1}
+          className="order-1 relative h-[56vw] w-full overflow-hidden rounded-none md:h-[48vw] lg:order-2 lg:aspect-4/5 lg:h-auto lg:rounded-3xl"
+        >
           <Image
             src="/images/hero-session.png"
             alt=""
             fill
             sizes="(min-width: 768px) 480px, 90vw"
             className="object-cover"
+          />
+          <div
+            className="pointer-events-none absolute inset-0 lg:hidden"
+            style={{
+              background:
+                "linear-gradient(to bottom, transparent 40%, rgba(10,26,21,1) 100%)",
+            }}
+            aria-hidden="true"
           />
         </SectionReveal>
       </div>

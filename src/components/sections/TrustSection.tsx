@@ -13,8 +13,8 @@ export default function TrustSection() {
   const items = t.raw("items") as TrustItem[];
 
   return (
-    <section id="trust" data-section="trust" className="scroll-mt-24 bg-white pb-24">
-      <div className="relative h-[480px] w-full overflow-hidden">
+    <section id="trust" data-section="trust" className="scroll-mt-24 bg-white pb-12 md:pb-20 lg:pb-24">
+      <div className="relative h-60 w-full overflow-hidden md:h-80 lg:h-120">
         <Image
           src="/images/sports-rehab.jpg"
           alt=""
@@ -42,8 +42,8 @@ export default function TrustSection() {
         </div>
       </div>
 
-      <div className="relative z-10 mx-auto -mt-10 max-w-6xl px-6">
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="relative z-10 mx-auto mt-0 max-w-6xl px-5 md:-mt-7.5 md:px-6 lg:-mt-10 lg:px-12">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
           {items.map((item, i) => (
             <SectionReveal
               key={item.num}
@@ -62,9 +62,9 @@ export default function TrustSection() {
           <p className="text-xs font-semibold uppercase tracking-wide text-(--gray)">
             {t("partnersLabel")}
           </p>
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-10 opacity-50">
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-6 opacity-50 md:gap-10">
             {Array.from({ length: 4 }).map((_, i) => (
-              <div key={i} className="h-8 w-24 rounded bg-(--border)" aria-hidden="true" />
+              <div key={i} className="h-8 w-20 rounded bg-(--border) md:w-24" aria-hidden="true" />
             ))}
           </div>
         </div>
