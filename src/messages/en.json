@@ -46,13 +46,12 @@
   },
   "participants": {
     "eyebrow": "The Ecosystem Participants",
-    "title": "One ecosystem, four participants",
+    "title": "One ecosystem, three participants",
     "sub": "Each participant feeds the ecosystem and benefits from it — simultaneously.",
     "items": [
-      { "num": "01", "title": "Patient", "q": "How do I track my recovery consistently from home?", "link": "Start your journey" },
-      { "num": "02", "title": "Specialist", "q": "How do I extend my impact beyond the clinic professionally?", "link": "Join as a specialist" },
-      { "num": "03", "title": "Medical Center", "q": "How do I improve patient outcomes with technology?", "link": "Learn about partnership" },
-      { "num": "04", "title": "Partner", "q": "How do I integrate my technology into a complete digital care ecosystem?", "link": "Explore the opportunity" }
+      { "num": "01", "title": "Patient", "q": "How do I track my recovery consistently from home?", "link": "Start your journey", "href": "https://mednovacare.com/en/login" },
+      { "num": "02", "title": "Specialist", "q": "How do I extend my impact beyond the clinic professionally?", "link": "Join as a specialist", "href": "https://wa.me/96892349692?text=Hello, I would like to join MedNova as a specialist" },
+      { "num": "03", "title": "Medical Center", "q": "How do I improve patient outcomes with technology?", "link": "Learn about partnership", "href": "https://wa.me/96892349692?text=Hello, I would like to inquire about medical center partnership with MedNova" }
     ]
   },
   "glove": {
@@ -81,9 +80,11 @@
       { "num": "01", "title": "Verified and licensed specialists" },
       { "num": "02", "title": "Your data is fully protected" },
       { "num": "03", "title": "24/7 continuous support" },
-      { "num": "04", "title": "Local presence in Muscat, Oman" }
+      { "num": "04", "title": "Therapeutic Devices to Support Your Recovery at Home" }
     ],
-    "partnersLabel": "Our Partners"
+    "partnersLabel": "Our Partners",
+    "partnersTitle": "Building the future with trusted partners",
+    "partnersSub": "Health, government, technology and research entities that share our vision of smart rehabilitation."
   },
   "vision": {
     "eyebrow": "Our Vision",

@@ -230,3 +230,281 @@ body {
   background-color: #0e3d31;
   transition-duration: 0.05s;
 }
+
+/* ══ Partners — Final Version ═════════════════════════════ */
+
+/* Each logo wrapper — starts invisible, animates in */
+.partner-logo-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.5s ease,
+    transform 0.5s ease;
+}
+
+/* Triggered by JS — fades in with stagger */
+.partner-logo-wrap.partner-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* The logo image */
+.partner-logo {
+  height: 48px !important;
+  width: auto !important;
+  max-width: 130px;
+  object-fit: contain;
+
+  /* Visible grayscale — not washed out */
+  filter: grayscale(100%) opacity(0.7) contrast(1.1);
+
+  transition:
+    filter 0.35s ease,
+    transform 0.35s ease;
+}
+
+/* Hover — full color */
+.partner-logo-wrap:hover .partner-logo {
+  filter: grayscale(0%) opacity(1) contrast(1);
+  transform: scale(1.08);
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  .partner-logo {
+    height: 36px !important;
+    max-width: 100px;
+    filter: grayscale(100%) opacity(0.75) contrast(1.1);
+  }
+}
+
+/* Reduced motion — skip animation, show directly */
+@media (prefers-reduced-motion: reduce) {
+  .partner-logo-wrap {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .partner-logo {
+    transition: none !important;
+  }
+}
+
+/* ══ Four Participants — Cards with Animation ══════════════ */
+
+/* Decorative rings in background */
+.participant-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(50, 168, 141, 0.07);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  animation: slowSpin 120s linear infinite;
+}
+.participant-ring--lg {
+  width: 900px;
+  height: 900px;
+}
+.participant-ring--sm {
+  width: 580px;
+  height: 580px;
+  border-color: rgba(50, 168, 141, 0.04);
+  animation-direction: reverse;
+}
+
+@keyframes slowSpin {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to   { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* Card — starts invisible */
+.participant-card {
+  background: #ffffff;
+  padding: 52px 36px 44px;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+  display: block;
+
+  /* Divider between cards */
+  border-left: 1px solid #E8EEEC;
+
+  /* Enter animation — starts hidden */
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.55s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    transform 0.55s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    background 0.35s ease;
+}
+
+.participant-card:first-child {
+  border-left: none;
+}
+
+/* Triggered by JS */
+.participant-card--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Hover background */
+.participant-card:hover {
+  background: #F0FAF7;
+}
+
+/* Glow spot on hover */
+.participant-card::before {
+  content: '';
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(50, 168, 141, 0.12) 0%, transparent 70%);
+  bottom: -80px;
+  right: -60px;
+  opacity: 0;
+  transform: scale(0.6);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  pointer-events: none;
+}
+.participant-card:hover::before {
+  opacity: 1;
+  transform: scale(1.2);
+}
+
+/* Top teal line — slides in on hover */
+.participant-top-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(to right, var(--teal-deep), var(--teal), var(--teal-light));
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.participant-card:hover .participant-top-line {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Number — large, teal, faint */
+.participant-num {
+  font-size: 52px;
+  font-weight: 800;
+  color: rgba(50, 168, 141, 0.12);
+  line-height: 1;
+  margin-bottom: 24px;
+  letter-spacing: -0.02em;
+  transition: color 0.4s ease;
+}
+.participant-card:hover .participant-num {
+  color: rgba(50, 168, 141, 0.28);
+}
+
+/* Title */
+.participant-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 14px;
+  line-height: 1.2;
+  transition: color 0.25s ease;
+}
+.participant-card:hover .participant-title {
+  color: var(--teal-deep);
+}
+
+/* Question text */
+.participant-q {
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--gray);
+  margin-bottom: 32px;
+  min-height: 60px;
+  transition: color 0.25s ease;
+}
+.participant-card:hover .participant-q {
+  color: var(--ink-2);
+}
+
+/* Link label */
+.participant-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--teal-deep);
+  position: relative;
+  transition: gap 0.3s ease, color 0.25s ease;
+}
+.participant-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background: var(--teal-deep);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.3s ease;
+}
+.participant-card:hover .participant-link {
+  gap: 10px;
+  color: var(--teal);
+}
+.participant-card:hover .participant-link::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Mobile — stack vertically */
+@media (max-width: 1023px) {
+  .participant-card {
+    border-left: none;
+    border-top: 1px solid #E8EEEC;
+    padding: 36px 28px;
+  }
+  .participant-card:first-child {
+    border-top: none;
+  }
+  .participant-num {
+    font-size: 40px;
+    margin-bottom: 16px;
+  }
+  .participant-ring {
+    display: none;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .participant-card {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: background 0.2s ease !important;
+  }
+  .participant-ring {
+    animation: none !important;
+  }
+  .participant-top-line,
+  .participant-card::before,
+  .participant-link::after,
+  .participant-num,
+  .participant-title,
+  .participant-q,
+  .participant-link {
+    transition: none !important;
+  }
+}
